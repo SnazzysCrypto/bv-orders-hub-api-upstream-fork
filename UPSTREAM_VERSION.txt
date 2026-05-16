@@ -1,0 +1,27 @@
+BV Orders Hub API - Upstream Invoice Ninja Pin
+===============================================
+
+This repository is a fork of Invoice Ninja. The `main` branch is pinned to a
+specific upstream stable release. All BV Orders Hub work is additive and layered
+on top of this pinned baseline via phase branches.
+
+Upstream repository : invoiceninja/invoiceninja
+Pinned release tag  : v5.13.22
+Pinned commit SHA   : 8e7f96b5fb462ffabf53d79f3d891c829d566e32
+Upstream release date: 2026-05-08
+Date pinned          : 2026-05-16
+Phase pinned in      : Phase 0 (Environment & Repo Setup)
+
+Notes
+-----
+- `main` holds the pristine upstream release plus our additive changes merged
+  from completed phase branches. It is the production branch.
+- The local clone is a blobless partial clone (git clone --filter=blob:none) to
+  avoid the ~4.2 GB full-history download. Full commit history is retained, so
+  rebasing against upstream still works; file blobs are fetched on demand.
+- To pull upstream security patches later: add the upstream remote
+  (git remote add upstream https://github.com/invoiceninja/invoiceninja.git),
+  fetch it, and rebase/merge from the desired newer stable tag, then update the
+  tag / SHA / dates above and commit that change.
+- Do not modify Invoice Ninja core files. Extend via new files only. See
+  _planning/05-rules-for-claude-code for the full guardrails.
